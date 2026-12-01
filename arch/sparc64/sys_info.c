@@ -20,7 +20,7 @@ void collect_multiboot_info(struct sys_info *);
 void collect_sys_info(struct sys_info *info)
 {
     int i;
-    unsigned long long total = 0;
+    unsigned long long total __attribute__((unused)) = 0;
     struct memrange *mmap;
 
     /* Pick up parameters given by bootloader to us */
