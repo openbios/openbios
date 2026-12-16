@@ -347,11 +347,18 @@ static void
 hfs_files_close( hfs_info_t *mi )
 {
 	hfscommon *common = mi->common;
+	/* open mounted the volume on a descriptor of its own (open_ih);
+	 * give both back, or each open uses up one of the MAX_FD slots of
+	 * libc/diskio.c for good */
+	int fd = mi->vol->os_fd;
+
 	if (common->type == FILE)
 		hfs_close( common->file );
 	else if (common->type == DIR)
 		hfs_closedir( common->dir );
 	free(common);
+	hfs_umount( mi->vol );
+	close_io( fd );
 }
 
 /* ( buf len -- actlen ) */
