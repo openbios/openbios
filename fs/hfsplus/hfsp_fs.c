@@ -250,7 +250,15 @@ hfsp_files_open( hfsp_info_t *mi )
 static void
 hfsp_files_close( hfsp_info_t *mi )
 {
+	/* Give back the descriptor open took with open_ih(): the table in
+	 * libc/diskio.c has MAX_FD (32) slots, and without this every
+	 * open/close of a file used one up for good, so a client program
+	 * that reads many files found open failing after about 29. */
+	int fd = mi->vol->os_fd;
+
 	volume_close(mi->vol);
+	free(mi->vol);
+	close_io(fd);
 
 	if( mi->hfspfile->path )
 		free( mi->hfspfile->path );
