@@ -263,7 +263,9 @@ external
 \ -------------------------------------------------------------
 
 : boot ( bootspec -- )
-  ." BOOT"
+  ." BOOT" cr
+  drop
+  reset-all
 ;
 
 : enter ( -- )
