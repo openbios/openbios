@@ -199,9 +199,6 @@ tl0_resv1f0:	BTRAPS(0x1f0) BTRAPS(0x1f8)
 #undef BTRAPS
 #define BTRAPS(x) BTRAPTL1(x) BTRAPTL1(x+1) BTRAPTL1(x+2) BTRAPTL1(x+3) BTRAPTL1(x+4) BTRAPTL1(x+5) BTRAPTL1(x+6) BTRAPTL1(x+7)
 
-#define SKIP_IRQ(routine, level) \
-                retry;  nop; nop; nop; nop; nop; nop; nop;
-
 sparc64_ttable_tl1:
 		BTRAPS(0x00) BTRAPS(0x08)
 		BTRAPS(0x10) BTRAPS(0x18)
@@ -216,7 +213,7 @@ tl1_irq7:	TRAP_IRQ(handler_irq, 7)  TRAP_IRQ(handler_irq, 8)
 tl1_irq9:	TRAP_IRQ(handler_irq, 9)  TRAP_IRQ(handler_irq, 10)
 tl1_irq11:	TRAP_IRQ(handler_irq, 11) TRAP_IRQ(handler_irq, 12)
 tl1_irq13:	TRAP_IRQ(handler_irq, 13)
-tl1_irq14:	SKIP_IRQ(softint_irq, 14)
+tl1_irq14:	TRAP_IRQ(softint_irq_tl1, 14)
 tl1_irq15:	TRAP_IRQ(handler_irq, 15)
 		BTRAPS(0x50) BTRAPS(0x58)
 		BTRAPS4(0x60)
