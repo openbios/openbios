@@ -518,6 +518,9 @@ elf_init_program(void)
 
 		memcpy(addr, base + phdr[i].p_offset, size);
 
+		/* Clear the BSS, RAM is not zeroed by a reset */
+		memset(addr + size, 0, phdr[i].p_memsz - size);
+
 		total_size += size;
 
 #ifdef CONFIG_PPC
